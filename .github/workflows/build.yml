@@ -31,7 +31,7 @@ jobs:
 
       - name: Build package
         run: |
-          cp -f control ./control
+          
           make package FINALPACKAGE=1 THEOS="$THEOS"
 
       - name: Show built files
