@@ -7,7 +7,6 @@ TWEAK_NAME = TikTokDirectionSwitch
 TikTokDirectionSwitch_FILES = Tweak.x
 TikTokDirectionSwitch_CFLAGS = -fobjc-arc
 TikTokDirectionSwitch_FRAMEWORKS = UIKit Foundation
-TikTokDirectionSwitch_PRIVATE_FRAMEWORKS = Preferences
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
