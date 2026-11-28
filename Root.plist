@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-<key>PreferenceSpecifiers</key><array>
-<dict><key>Type</key><string>PSGroupCell</string><key>Title</key><string>TikTok Direction</string></dict>
-<dict><key>Type</key><string>PSRadioGroupSpecifier</string><key>Key</key><string>TikTokDirectionMode</string><key>Default</key><integer>0</integer><key>Titles</key><array><string>Automatic</string><string>RTL</string><string>LTR</string></array><key>Values</key><array><integer>0</integer><integer>1</integer><integer>2</integer></array></dict>
-</array><key>title</key><string>TikTok Direction Switch</string></dict></plist>
