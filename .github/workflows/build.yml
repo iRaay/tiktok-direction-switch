@@ -1,1 +1,45 @@
+name: Build TikTok Direction Switch
 
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    env:
+      THEOS: ${{ github.workspace }}/theos
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          brew install ldid perl
+          sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          git clone --depth 1 https://github.com/theos/sdks.git /tmp/sdks
+          cp -R /tmp/sdks/iPhoneOS*.sdk "$THEOS/sdks/" 2>/dev/null || true
+          ls "$THEOS/sdks/"
+
+      - name: Build package
+        run: |
+          cp -f control ./control
+          make package FINALPACKAGE=1 THEOS="$THEOS"
+
+      - name: Show built files
+        run: ls -la packages/
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TikTokDirectionSwitch-deb
+          path: packages/*.deb
+          if-no-files-found: error
