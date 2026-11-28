@@ -1,0 +1,9 @@
+Package: com.iraay.tiktokdirectionswitch
+Name: TikTok Direction Switch
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Toggle TikTok interface direction between automatic, RTL, and LTR.
+Maintainer: iRaay
+Author: iRaay
+Section: Tweaks
+Depends: mobilesubstrate
